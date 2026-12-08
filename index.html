@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Customer Zero: Innovation Universe</title>
+<meta name="description" content="Explore Engage Squared's Customer Zero ideas as a living, interactive galaxy." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2312134b'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23fff6e0'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%235b8cff' stroke-width='3' opacity='0.6'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/theme.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/animations.css" />
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<noscript>This experience requires JavaScript and a modern browser (Chrome, Edge, or Firefox).</noscript>
+
+<a class="skip-link" href="#mission-control">Skip to Mission Control</a>
+
+<div id="app-root">
+
+  <!-- ======================= CINEMATIC LAUNCH INTRO ======================= -->
+  <div id="launch-intro" role="dialog" aria-label="Launch sequence introduction">
+    <canvas id="intro-canvas"></canvas>
+    <div id="intro-stage">
+      <div id="intro-top-controls">
+        <button id="intro-sound-btn" class="cz-btn cz-btn-icon" aria-pressed="false" aria-label="Enable ambient sound">🔈</button>
+        <button id="intro-skip-btn" class="cz-btn cz-btn-ghost cz-btn-sm">Skip Intro</button>
+      </div>
+
+      <div id="intro-copy">
+        <div class="intro-kicker">CUSTOMER ZERO</div>
+        <div class="intro-line">INITIATING INNOVATION EXPLORATION</div>
+        <div class="intro-countdown" id="intro-countdown-num" aria-live="polite"></div>
+      </div>
+
+      <div id="intro-rocket-wrap" aria-hidden="true">
+        <svg viewBox="0 0 64 160" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,0 51,48 32,37 13,48" fill="#ff8a5c"/>
+          <rect x="16" y="35" width="32" height="74" rx="13" fill="#eef1ff"/>
+          <circle cx="32" cy="62" r="7" fill="#165AF1"/>
+          <polygon points="16,90 2,118 16,107" fill="#b0231b"/>
+          <polygon points="48,90 62,118 48,107" fill="#b0231b"/>
+          <polygon class="flame" points="22,107 32,142 42,107" fill="#f5c451"/>
+        </svg>
+      </div>
+
+      <div id="intro-welcome">
+        <h1>Welcome to the Innovation Universe</h1>
+        <p>Explore ideas. Discover possibilities. Shape what comes next.</p>
+        <button id="begin-exploring-btn" class="cz-btn cz-btn-primary">🚀 Begin Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= THE GALAXY ======================= -->
+  <div id="galaxy-viewport">
+    <div id="galaxy-canvas-container"></div>
+    <div id="cluster-label-layer"></div>
+  </div>
+
+  <div id="warp-overlay"></div>
+  <div id="supernova-flash"></div>
+  <div id="bigbang-caption"></div>
+  <div id="star-tooltip" class="cz-glass" aria-hidden="true"></div>
+
+  <!-- ======================= TOP TOOLBAR ======================= -->
+  <div id="top-toolbar">
+    <button id="toolbar-list-btn" class="cz-btn cz-btn-icon" aria-label="Toggle accessible list view">📋</button>
+    <button id="toolbar-legend-btn" class="cz-btn cz-btn-icon" aria-label="Toggle legend">🗺️</button>
+    <button id="toolbar-help-btn" class="cz-btn cz-btn-icon" aria-label="Show guided tour">❓</button>
+  </div>
+
+  <!-- ======================= MISSION CONTROL ======================= -->
+  <div id="mission-control" class="cz-glass"></div>
+
+  <!-- ======================= LEGEND ======================= -->
+  <div id="legend-panel" class="cz-glass"></div>
+
+  <!-- ======================= IDEA DETAIL PANEL ======================= -->
+  <aside id="idea-panel" class="cz-glass" aria-hidden="true" aria-label="Idea details"></aside>
+
+  <!-- ======================= HALL OF INNOVATION ======================= -->
+  <div id="hall-overlay" class="cz-glass"></div>
+
+  <!-- ======================= ACCESSIBLE LIST VIEW ======================= -->
+  <div id="list-view"></div>
+
+  <!-- ======================= TOASTS ======================= -->
+  <div id="toast-stack" aria-live="polite"></div>
+
+  <!-- Presentation mode exit -->
+  <button id="presentation-exit-btn" class="cz-btn cz-btn-primary">✕ Exit presentation mode</button>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

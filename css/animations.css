@@ -1,0 +1,169 @@
+/* =============================================================================
+   ANIMATIONS — keyframes for intro, cursor, toasts, HUD flourishes
+   (3D star/satellite/orbit motion lives in Three.js — see js/galaxy/*)
+============================================================================= */
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px currentColor); opacity: 1; }
+  50% { filter: drop-shadow(0 0 16px currentColor); opacity: 0.85; }
+}
+
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.badge-pill.just-earned { animation: badgePop 420ms var(--cz-ease); }
+
+/* ---------------- Launch intro ---------------- */
+#launch-intro {
+  position: fixed; inset: 0; z-index: var(--z-intro); background: #000;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  transition: opacity 900ms ease;
+}
+#launch-intro.fading-out { opacity: 0; pointer-events: none; }
+#launch-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#intro-stage { position: relative; width: 100%; height: 100%; }
+
+#intro-copy {
+  position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+  text-align: center; color: #fff; z-index: 3; width: 90%; max-width: 640px;
+}
+#intro-copy .intro-kicker {
+  font-size: 13px; letter-spacing: 6px; color: var(--cz-blue-soft); font-weight: 700; margin-bottom: 10px;
+  opacity: 0; animation: introFadeUp 700ms var(--cz-ease) forwards;
+}
+#intro-copy .intro-line {
+  font-size: 15px; letter-spacing: 3px; color: var(--cz-lavender); margin-bottom: 18px;
+  opacity: 0; animation: introFadeUp 700ms var(--cz-ease) forwards; animation-delay: 250ms;
+}
+#intro-copy .intro-countdown {
+  font-size: 120px; font-weight: 800; color: #fff; line-height: 1;
+  text-shadow: 0 0 40px rgba(91,140,255,0.6);
+}
+@keyframes introFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes countTick {
+  0% { opacity: 0; transform: scale(1.4); }
+  30% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.85); }
+}
+.count-tick { animation: countTick 1000ms var(--cz-ease); }
+
+#intro-rocket-wrap {
+  position: absolute; left: 50%; bottom: 14%; transform: translate(-50%, 0);
+  z-index: 2; width: 64px; height: 160px;
+}
+#intro-rocket-wrap svg { width: 100%; height: 100%; overflow: visible; }
+#intro-rocket-wrap.ignite { animation: shake 90ms linear infinite; }
+#intro-rocket-wrap.ascend {
+  animation: ascend 3600ms cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes shake {
+  0% { transform: translate(-50%, 0) rotate(0deg); }
+  25% { transform: translate(calc(-50% - 2px), 0) rotate(-0.4deg); }
+  75% { transform: translate(calc(-50% + 2px), 0) rotate(0.4deg); }
+  100% { transform: translate(-50%, 0) rotate(0deg); }
+}
+@keyframes ascend {
+  0% { transform: translate(-50%, 0) scale(1); }
+  60% { transform: translate(-50%, -420px) scale(0.7); }
+  100% { transform: translate(-50%, -1400px) scale(0.05); opacity: 0; }
+}
+
+#intro-welcome {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; z-index: 4; opacity: 0; pointer-events: none; transition: opacity 900ms ease;
+  padding: 24px;
+}
+#intro-welcome.visible { opacity: 1; pointer-events: auto; }
+#intro-welcome h1 {
+  font-size: clamp(28px, 5vw, 48px); color: #fff; margin-bottom: 14px;
+  background: linear-gradient(90deg, #fff, var(--cz-blue-soft) 60%, var(--cz-gold));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#intro-welcome p { color: var(--cz-lavender); font-size: clamp(13px, 2vw, 16px); max-width: 520px; margin-bottom: 28px; }
+
+#intro-top-controls { position: absolute; top: 18px; right: 18px; z-index: 5; display: flex; gap: 8px; }
+#intro-skip-btn, #intro-sound-btn { backdrop-filter: blur(10px); }
+
+/* ---------------- Rocket cursor ---------------- */
+#rocket-cursor {
+  position: fixed; left: 0; top: 0; width: 40px; height: 40px; z-index: var(--z-cursor);
+  pointer-events: none; transform: translate(-50%, -50%); will-change: transform;
+}
+#rocket-cursor .glow {
+  position: absolute; inset: -14px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,140,255,0.55), rgba(91,140,255,0) 70%);
+  opacity: 0.5; transition: opacity 120ms linear;
+}
+#rocket-cursor svg { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 0 6px rgba(91,140,255,0.8)); }
+#rocket-cursor.hovering .glow { opacity: 0.9; background: radial-gradient(circle, rgba(245,196,81,0.6), rgba(245,196,81,0) 70%); }
+#rocket-cursor.selecting { animation: cursorFly 420ms var(--cz-ease) forwards; }
+@keyframes cursorFly { to { transform: translate(-50%, -50%) scale(0.2); opacity: 0; } }
+
+.cursor-trail-particle {
+  position: fixed; z-index: calc(var(--z-cursor) - 1); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(217,219,245,0.9), rgba(91,140,255,0));
+  transform: translate(-50%, -50%);
+  animation: trailFade 700ms linear forwards;
+}
+@keyframes trailFade {
+  from { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+}
+
+/* ---------------- Warp overlay ---------------- */
+#warp-overlay {
+  position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(91,140,255,0.08) 60%, rgba(5,6,28,0.4) 100%);
+}
+#warp-overlay.active { animation: warpPulse 650ms ease-out; }
+@keyframes warpPulse {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------------- Supernova flash (implementation celebration) ---------------- */
+#supernova-flash {
+  position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), rgba(245,196,81,0.9), transparent 45%);
+}
+#supernova-flash.active { animation: supernovaFlash 1100ms ease-out; }
+@keyframes supernovaFlash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------------- Innovation Big Bang captions ---------------- */
+#bigbang-caption {
+  position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  z-index: var(--z-overlays); text-align: center; pointer-events: none;
+  color: #fff; font-size: clamp(16px, 2.6vw, 24px); font-weight: 700;
+  text-shadow: 0 0 24px rgba(91,140,255,0.7), 0 2px 10px rgba(0,0,0,0.6);
+  opacity: 0; transition: opacity 900ms ease; max-width: 80vw;
+}
+#bigbang-caption.visible { opacity: 1; }
+
+/* ---------------- Reduced motion overrides ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  #intro-rocket-wrap.ascend, #intro-rocket-wrap.ignite { animation: none !important; }
+  .count-tick { animation: none !important; opacity: 1 !important; }
+  #warp-overlay.active, #supernova-flash.active { animation: none !important; opacity: 0 !important; }
+  .cursor-trail-particle { display: none !important; }
+  #bigbang-caption { transition: none !important; }
+}
+

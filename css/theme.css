@@ -1,0 +1,78 @@
+/* =============================================================================
+   THEME TOKENS
+   =============================================================================
+   Derived from the real Engage Squared "AI Frontdoor" (Customer Zero) design
+   system, inspected live on 8 Dec 2026 at https://ai-frontdoor.azurewebsites.net:
+     - Header / primary dark surface: rgb(18,19,75)   -> --cz-navy
+     - Body background (light mode):  rgb(245,246,251)-> --cz-bg-light
+     - Primary CTA (mint/emerald):     rgb(33,199,149) -> --cz-emerald
+     - Active nav / link accent:       rgb(22,90,241)  -> --cz-blue
+     - Secondary/muted text on dark:   rgb(217,219,245)-> --cz-lavender
+     - Logo mark accent (brick/red):   #B0231B / #DD3027 -> --cz-maroon*
+     - Font: Montserrat (800 weight headings)
+     - Corner radius: 16px on primary buttons
+   Extended here into a cosmic palette (gold/purple/teal additions) for the
+   lifecycle + category visual language documented in the on-screen Legend.
+   If this site becomes unreachable in future, these values are the
+   documented fallback — see README.md "Design explanation".
+============================================================================= */
+
+:root {
+  /* --- Brand-sourced --- */
+  --cz-navy: #12134b;
+  --cz-navy-rgb: 18, 19, 75;
+  --cz-navy-deep: #0a0b2e;
+  --cz-navy-deeper: #05061c;
+  --cz-blue: #165af1;
+  --cz-blue-soft: #5b8cff;
+  --cz-emerald: #21c795;
+  --cz-emerald-rgb: 33, 199, 149;
+  --cz-lavender: #d9dbf5;
+  --cz-lavender-dim: #9ea3d6;
+  --cz-bg-light: #f5f6fb;
+  --cz-maroon: #b0231b;
+  --cz-maroon-bright: #dd3027;
+
+  /* --- Cosmic extensions (lifecycle + category language) --- */
+  --cz-gold: #f5c451;
+  --cz-gold-rgb: 245, 196, 81;
+  --cz-purple: #a06bff;
+  --cz-purple-rgb: 160, 107, 255;
+  --cz-teal: #4fd1ff;
+  --cz-rose: #ff6b8a;
+  --cz-white: #ffffff;
+  --cz-star-core: #fff6e0;
+
+  /* --- Surfaces --- */
+  --cz-glass-bg: rgba(18, 19, 75, 0.52);
+  --cz-glass-border: rgba(217, 219, 245, 0.16);
+  --cz-glass-bg-strong: rgba(10, 11, 46, 0.78);
+
+  /* --- Type --- */
+  --cz-font: 'Montserrat', 'Montserrat Fallback', system-ui, -apple-system, sans-serif;
+
+  /* --- Shape --- */
+  --cz-radius: 16px;
+  --cz-radius-sm: 10px;
+  --cz-radius-lg: 24px;
+
+  /* --- Motion --- */
+  --cz-ease: cubic-bezier(.22,.9,.3,1);
+  --cz-dur-fast: 160ms;
+  --cz-dur-med: 320ms;
+  --cz-dur-slow: 640ms;
+
+  /* --- Z-index scale --- */
+  --z-canvas: 1;
+  --z-overlays: 10;
+  --z-cursor: 20;
+  --z-hud: 30;
+  --z-panel: 40;
+  --z-modal: 60;
+  --z-toast: 70;
+  --z-intro: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --cz-dur-fast: 1ms; --cz-dur-med: 1ms; --cz-dur-slow: 1ms; }
+}
